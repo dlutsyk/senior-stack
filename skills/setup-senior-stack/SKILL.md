@@ -1,6 +1,7 @@
 ---
 name: setup-senior-stack
 description: Configure which models senior-stack uses per role. Detects available models and writes the current runtime's override sheet. Use for /setup-senior-stack, "configure senior-stack models", changing senior-stack's model choices, or turning the SessionStart hook on or off.
+disable-model-invocation: true
 ---
 
 # Setup senior-stack

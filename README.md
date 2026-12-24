@@ -24,6 +24,7 @@ I adapted this fork to my personal needs. It is not a general distribution, and 
 - The perf-issue playbook now uses `nodejs-performance-expert` for Node.js code.
 - A new review playbook runs `code-reviewing` and escalates to `thermos` or `interrogate` by risk.
 - It has no generator, no installer, and no upstream test suite. `models.json` is edited by hand.
+- Each skill sets `disable-model-invocation: true`, as in pstack. The session context holds no skill descriptions. You invoke a skill by name, and the mode reads the other skills by path.
 
 ## Install
 

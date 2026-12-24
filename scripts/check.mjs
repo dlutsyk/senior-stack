@@ -129,6 +129,7 @@ function runChecks() {
       if (fields.name !== name) metadata.push(`${rel}: name is "${fields.name}". Set it to the folder name "${name}"`);
       if (!fields.description) metadata.push(`${rel}: description is missing. Add a line that says when to load the skill`);
       else if (fields.description.length > DESCRIPTION_LIMIT) metadata.push(`${rel}: description has ${fields.description.length} characters. Shorten it to ${DESCRIPTION_LIMIT} or fewer`);
+      if (fields["disable-model-invocation"] !== "true") metadata.push(`${rel}: add "disable-model-invocation: true" to the frontmatter. Each skill is read by path, so its description stays out of the session context`);
     }
   }
   for (const name of existsSync(join(ROOT, "agents")) ? readdirSync(join(ROOT, "agents")) : []) {

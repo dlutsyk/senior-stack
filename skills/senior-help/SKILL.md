@@ -1,6 +1,7 @@
 ---
 name: senior-help
 description: Guides users through senior-stack setup, /senior-mode, and picking the skill, playbook, or principle for a task. Type /senior-help with a question.
+disable-model-invocation: true
 ---
 
 # Senior help
@@ -107,7 +108,7 @@ Without `/senior-mode`, a phrase such as "babysit this pr" can start senior-stac
 
 senior-stack has no planning skill. Claude Code's plan mode works alongside it. For work that spans phases or stacked PRs, asking `/senior-mode` for a plan runs the [Multi-phase plan playbook](../senior-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
 
-Principles are one-rule skills that `/senior-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." On Claude Code the `principle-*` leaves are hidden from the slash menu and `/senior-mode` reads them by path. OMP may list them in its skill picker. The [Principles index](../senior-mode/SKILL.md#principles) lists them.
+Principles are one-rule skills that `/senior-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." The `principle-*` leaves are hidden from the slash menu and `/senior-mode` reads them by path. The [Principles index](../senior-mode/SKILL.md#principles) lists them.
 
 ## Fix a run that went wrong
 

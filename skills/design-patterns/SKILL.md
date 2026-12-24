@@ -1,6 +1,7 @@
 ---
 name: design-patterns
 description: Use when a design pattern is named or requested (Factory Method, Abstract Factory, Builder, Prototype, Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor), when someone asks which pattern fits a problem, when designing an extension point, plugin mechanism, undo, event system, object creation scheme, wrapper around third-party code or swappable behaviour, or when reviewing code for missing, misused or over-engineered patterns. Language-agnostic, with pseudocode.
+disable-model-invocation: true
 ---
 
 # Design patterns

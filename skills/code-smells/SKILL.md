@@ -1,6 +1,7 @@
 ---
 name: code-smells
 description: Use when reviewing or auditing code quality, when code is hard to change or understand, when asked "what is wrong with this code", "find smells", "why is this hard to maintain", or before refactoring to decide what to fix first. Language-agnostic catalog of code smells (long method, large class, primitive obsession, switch statements, shotgun surgery, feature envy, duplicate code, dead code and others) with signs, causes, treatments and cases where the smell is acceptable.
+disable-model-invocation: true
 ---
 
 # Code smells

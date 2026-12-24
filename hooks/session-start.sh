@@ -22,3 +22,6 @@ if [ "${SENIOR_STACK_SESSION_HOOK:-}" = off ] || printf '%s\n' "$normalized" | g
 fi
 
 cat "${CLAUDE_PLUGIN_ROOT}/hooks/session-start-context.md"
+# The skills set disable-model-invocation, so the session has no description of them
+# and the Skill tool refuses them. The session needs the path to read them.
+printf '\nThe `Skill` tool refuses senior-stack skills. To invoke `senior-stack:<name>`, read `%s/skills/<name>/SKILL.md` and follow it.\n' "${CLAUDE_PLUGIN_ROOT}"
