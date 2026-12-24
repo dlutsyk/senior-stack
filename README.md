@@ -28,19 +28,25 @@ I adapted this fork to my personal needs. It is not a general distribution, and 
 
 ## Install
 
-Claude Code, for one session:
+The repository is its own marketplace. The marketplace and the plugin are both named `senior-stack`.
+
+Claude Code:
 
 ```
-claude --plugin-dir /path/to/senior-mode
+/plugin marketplace add dlutsyk/senior-stack
+/plugin install senior-stack@senior-stack
 ```
 
 omp:
 
 ```
-omp plugin link /path/to/senior-mode
+omp plugin marketplace add dlutsyk/senior-stack
+omp plugin install senior-stack@senior-stack
 ```
 
 Disable the `pstack` plugin first if it is installed. The two plugins share most skill names.
+
+To run a local clone without an install, use `claude --plugin-dir /path/to/clone` for one Claude Code session, or `omp plugin link /path/to/clone`.
 
 ## Use
 

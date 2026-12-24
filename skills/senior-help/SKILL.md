@@ -10,7 +10,7 @@ Answer the user's question about senior-stack, hand them a prompt they can send,
 
 A message that asks for work, such as "use senior-stack to fix this bug", is not a help question. Read [`senior-mode`](../senior-mode/SKILL.md) and do the work under it.
 
-This file maps questions to the installed skills, playbooks, and platform mapping that own the answers. Read the matching source before answering. Its instructions take precedence over this map and any upstream guide, which describes Cursor and may differ from this port.
+This file maps questions to the installed skills, playbooks, and platform mapping that own the answers. Read the matching source before answering. Its instructions take precedence over this map and any upstream guide, which describes Cursor and may differ from this port. The local links point into the installed plugin, so give the user the file's public copy: `https://github.com/dlutsyk/senior-stack/blob/main/` followed by its path relative to the plugin root.
 
 ## Find out what they need
 
