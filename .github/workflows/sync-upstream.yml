@@ -1,0 +1,71 @@
+name: Sync upstream
+
+# Opens a pull request when cursor/plugins changes under pstack/.
+# Merge the pull request after you port the changes. The merge moves .github/upstream-sha forward.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  UPSTREAM: cursor/plugins
+  UPSTREAM_PATH: pstack
+  BRANCH: sync-upstream
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find upstream changes
+        id: upstream
+        run: |
+          base=$(tr -d '[:space:]' < .github/upstream-sha)
+          commits=$(gh api "repos/$UPSTREAM/commits?path=$UPSTREAM_PATH&per_page=100")
+          head=$(jq -r '.[0].sha' <<<"$commits")
+          if [ "$head" = "$base" ]; then
+            echo "Up to date at $base"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          {
+            echo "Upstream \`$UPSTREAM_PATH/\` changed since \`${base:0:7}\`."
+            echo
+            echo "[Full diff](https://github.com/$UPSTREAM/compare/$base...$head)"
+            echo
+            echo "### Commits"
+            jq -r --arg base "$base" '
+              (map(.sha) | index($base)) as $i
+              | (if $i == null then . else .[0:$i] end)[]
+              | "- [`\(.sha[0:7])`](\(.html_url)) \(.commit.message | split("\n")[0])"' <<<"$commits"
+            echo
+            echo "### Changed files"
+            gh api "repos/$UPSTREAM/compare/$base...$head" | jq -r --arg p "$UPSTREAM_PATH/" '
+              .files[] | select(.filename | startswith($p)) | "- `\(.filename)` (\(.status))"'
+          } > body.md
+          echo "$head" > .github/upstream-sha
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "head=${head:0:7}" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add .github/upstream-sha
+          git commit -m "chore: sync upstream to ${{ steps.upstream.outputs.head }}"
+          git push --force origin "$BRANCH"
+          title="chore: sync upstream to ${{ steps.upstream.outputs.head }}"
+          if gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -qx 1; then
+            gh pr edit "$BRANCH" --title "$title" --body-file body.md
+          else
+            gh pr create --head "$BRANCH" --title "$title" --body-file body.md
+          fi

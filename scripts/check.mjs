@@ -30,7 +30,7 @@ const SKIP_DIRS = new Set([".git", "node_modules"]);
 const DESCRIPTION_LIMIT = 1024;
 
 // Files that must keep upstream names: license texts, the provenance record, and this script.
-const PROVENANCE = /^(LICENSE[^/]*|NOTICE\.md|README\.md|scripts\/check\.mjs)$/;
+const PROVENANCE = /^(LICENSE[^/]*|NOTICE\.md|README\.md|scripts\/check\.mjs|\.github\/workflows\/sync-upstream\.yml)$/;
 // The PR watcher matches real GitHub bot names in code, so its sources keep the word "Bugbot".
 // It also replays recorded pull requests of the upstream port, so those records keep its name.
 const WATCHER_CODE = /\/scripts\/watch-pr\//;
