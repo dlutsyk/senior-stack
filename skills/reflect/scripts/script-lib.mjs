@@ -1,5 +1,5 @@
 // Helpers that the skills' standalone scripts share. The generator copies this
-// file to poteto-mode/scripts/shared/, because a skill can be installed without
+// file to senior-mode/scripts/shared/, because a skill can be installed without
 // the others, so a script imports only from its own skill.
 import { readdirSync, realpathSync, statSync } from "node:fs";
 import { join } from "node:path";

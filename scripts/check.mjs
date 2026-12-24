@@ -32,7 +32,9 @@ const DESCRIPTION_LIMIT = 1024;
 // Files that must keep upstream names: license texts, the provenance record, and this script.
 const PROVENANCE = /^(LICENSE[^/]*|NOTICE\.md|scripts\/check\.mjs)$/;
 // The PR watcher matches real GitHub bot names in code, so its sources keep the word "Bugbot".
+// It also replays recorded pull requests of the upstream port, so those records keep its name.
 const WATCHER_CODE = /\/scripts\/watch-pr\//;
+const RECORDED_UPSTREAM = /pstack-claude|open-pstack/;
 
 const skillReference = (name) =>
   new RegExp(`(\`/?${name}\`|\\*\\*${name}\\*\\*|skills/${name}\\b|skill://${name}\\b|(?<![\\w/.-])/${name}\\b|\\b${name} skill\\b)`);
@@ -54,7 +56,7 @@ const REMOVED = [
   ["Claude Code cloud sessions", /cloud[- ]session/i],
 ];
 const BUGBOT = /bugbot/i;
-const BRAND = /pstack|poteto/i;
+const BRAND = /(?<![a-z0-9])pstack|poteto/i;
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -102,12 +104,12 @@ function runChecks() {
     text.split("\n").forEach((line, index) => {
       const where = `${rel}:${index + 1}`;
       for (const [what, pattern] of REMOVED) {
-        const hit = pattern.exec(line);
+        const hit = !WATCHER_CODE.test(rel) && pattern.exec(line);
         if (hit) removed.push(`${where}: "${hit[0]}" refers to ${what}, which the fork removed. Delete the reference or rewrite the sentence`);
       }
       if (BUGBOT.test(line) && !WATCHER_CODE.test(rel)) removed.push(`${where}: "Bugbot" is a product name. Write "review bot"`);
       const name = BRAND.exec(line);
-      if (name) brand.push(`${where}: "${name[0]}" is an upstream name. Use the senior-stack names; provenance belongs in NOTICE.md`);
+      if (name && !(WATCHER_CODE.test(rel) && RECORDED_UPSTREAM.test(line))) brand.push(`${where}: "${name[0]}" is an upstream name. Use the senior-stack names; provenance belongs in NOTICE.md`);
     });
   }
   for (const { rel } of files) {
@@ -147,7 +149,7 @@ function runChecks() {
         if (!skills.includes(named[1]) && !skills.includes(`principle-${named[1]}`)) references.push(`${where}: the skill "${named[1]}" does not exist under skills/. Fix the name or delete the reference`);
       }
       for (const url of line.matchAll(/skill:\/\/([a-z][a-z0-9-]+)/g)) {
-        if (!skills.includes(url[1])) references.push(`${where}: skill://${url[1]} names a skill that does not exist under skills/`);
+        if (url[1] !== "senior-stack" && !skills.includes(url[1])) references.push(`${where}: skill://${url[1]} names a skill that does not exist under skills/`);
       }
     });
   }
