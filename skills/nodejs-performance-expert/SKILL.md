@@ -8,6 +8,7 @@ description: >
   usage matters. Also trigger for questions about event loop behavior, GC pauses, thread pool
   saturation, memory leaks, or "why is my Node.js slow". Activate even if the user doesn't
   explicitly mention performance — any non-trivial Node.js code task benefits from this skill.
+disable-model-invocation: true
 ---
 
 # Node.js performance expert

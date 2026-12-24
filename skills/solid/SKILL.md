@@ -1,6 +1,7 @@
 ---
 name: solid
 description: Use when a unit does too much or changes for several unrelated reasons, when adding a variant means editing existing code or a growing if/switch chain, when a subtype or implementation breaks callers of the base contract, when an interface or parameter object forces clients to depend on things they do not use, when business logic depends directly on a database, framework, network or clock, or when the user asks for a SOLID review or mentions SRP, OCP, LSP, ISP or DIP. Language-agnostic, with pseudocode.
+disable-model-invocation: true
 ---
 
 # SOLID

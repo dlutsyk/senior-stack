@@ -1,6 +1,7 @@
 ---
 name: code-reviewing
 description: Use when asked to review a diff, commit, branch, pull request or merge request, to check a change before merging, or to give feedback on someone's code in any language. Step-by-step review procedure - understand the change, judge design, correctness, complexity, tests, naming, comments, style and documentation in that order - with severity-labelled findings and a clear approve or request-changes verdict. Uses the grasp, solid, code-smells, design-patterns and refactoring-techniques skills at the steps where they apply.
+disable-model-invocation: true
 ---
 
 # Code review process

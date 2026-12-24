@@ -1,11 +1,12 @@
 ---
 name: senior-mode
 description: A senior engineer's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for /senior-mode or requests to work in this style.
+disable-model-invocation: true
 ---
 
 # Senior mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `senior-agent` prompt.
+Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `senior-agent` prompt. Each skill of this plugin sets `disable-model-invocation: true`, so the `Skill` tool refuses it and its description stays out of the session context. To run one, read its `SKILL.md` at that path and follow it.
 
 ## Platform Adaptation
 

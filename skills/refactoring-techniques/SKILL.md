@@ -1,6 +1,7 @@
 ---
 name: refactoring-techniques
 description: Use when restructuring existing code without changing its behaviour in any language - extracting or inlining functions, moving behaviour between units, replacing primitives or type codes with objects, simplifying conditionals, cleaning up signatures, reshaping inheritance - or when a named refactoring is requested (Extract Method, Move Method, Replace Conditional with Polymorphism, Introduce Parameter Object, Replace Inheritance with Delegation and others). Language-agnostic catalog of 66 techniques with pseudocode and safe step-by-step mechanics.
+disable-model-invocation: true
 ---
 
 # Refactoring techniques

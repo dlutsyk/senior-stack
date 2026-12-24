@@ -1,6 +1,7 @@
 ---
 name: grasp
 description: Use when deciding where a piece of logic or data belongs, which unit should own a responsibility, who should create an object, what should receive and coordinate an incoming request or event, how to reduce coupling or raise cohesion, where to put logic that fits no domain concept, or how to shield code from an unstable dependency; also when the user asks for a GRASP review or mentions Information Expert, Creator, Controller, Low Coupling, High Cohesion, Polymorphism, Pure Fabrication, Indirection or Protected Variations. Language-agnostic, with pseudocode.
+disable-model-invocation: true
 ---
 
 # GRASP: assigning responsibilities

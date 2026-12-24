@@ -26,5 +26,6 @@ Fork modifications are (c) 2026 Dmytro Lutsyk under the same [MIT license](LICEN
 - Reduced `hooks/session-start.sh`, `models.json`, and `skills/reflect/scripts/find-transcript.mjs` to Claude Code and omp.
 - Added the skills and rules from dlutsyk/skills, a review playbook, and references to those skills in the refactoring and perf-issue playbooks.
 - Added `scripts/check.mjs`.
+- Set `disable-model-invocation: true` on every skill, as the Cursor original does. The mode and the session hook read skills by path.
 
 The git history of this repository shows each change against the imported tree.
