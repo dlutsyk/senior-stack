@@ -138,9 +138,14 @@ function runChecks() {
 
   const references = [];
   for (const { path, rel, text } of files.filter((file) => file.rel.endsWith(".md"))) {
+    let fenced = false;
     text.split("\n").forEach((line, index) => {
+      // A fenced block holds example code, where "](x)" is an index expression, not a link.
+      if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+      if (fenced) return;
       const where = `${rel}:${index + 1}`;
-      for (const link of line.matchAll(/\]\(([^)\s]+)\)/g)) {
+      // Inline code can hold "](x)" too, as in `handlers[type](args)`.
+      for (const link of line.replace(/`[^`]*\]\([^`]*`/g, "").matchAll(/\]\(([^)\s]+)\)/g)) {
         const target = link[1].split("#")[0];
         if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target) || /[<>{}$*]/.test(target)) continue;
         if (!existsSync(resolve(dirname(path), target))) references.push(`${where}: the link target "${link[1]}" does not exist. Fix the path or delete the link`);
@@ -179,7 +184,7 @@ function runChecks() {
       try {
         execFileSync(process.execPath, ["--check", path], { stdio: "pipe" });
       } catch (error) {
-        syntax.push(`${rel}: node --check failed: ${String(error.stderr).trim().split("\n").pop()}`);
+        syntax.push(`${rel}: node --check failed: ${String(error.stderr).split("\n").find((line) => /Error/.test(line)) ?? "syntax error"}`);
       }
     }
   }
@@ -189,7 +194,7 @@ function runChecks() {
     skills: skills.length,
     checks: [
       ["No reference to a removed skill, playbook, runtime, or product", removed],
-      ["No upstream name outside LICENSE and NOTICE.md", brand],
+      ["No upstream name outside LICENSE, NOTICE.md, and README.md", brand],
       ["Every skill and agent has valid frontmatter", metadata],
       ["Every link and skill reference resolves", references],
       ["The playbook list matches the playbook files", playbooks],
