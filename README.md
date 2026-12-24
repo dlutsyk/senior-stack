@@ -46,7 +46,7 @@ omp plugin install senior-stack@senior-stack
 
 Disable the `pstack` plugin first if it is installed. The two plugins share most skill names.
 
-To run a local clone without an install, use `claude --plugin-dir /path/to/clone` for one Claude Code session, or `omp plugin link /path/to/clone`.
+To run a local clone without an install, use `claude --plugin-dir /path/to/clone` for one Claude Code session, or `omp plugin link /path/to/clone`. In omp, a linked clone and the marketplace install have the same package name, so remove one before you add the other.
 
 ## Use
 
