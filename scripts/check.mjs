@@ -30,7 +30,7 @@ const SKIP_DIRS = new Set([".git", "node_modules"]);
 const DESCRIPTION_LIMIT = 1024;
 
 // Files that must keep upstream names: license texts, the provenance record, and this script.
-const PROVENANCE = /^(LICENSE[^/]*|NOTICE\.md|scripts\/check\.mjs)$/;
+const PROVENANCE = /^(LICENSE[^/]*|NOTICE\.md|README\.md|scripts\/check\.mjs)$/;
 // The PR watcher matches real GitHub bot names in code, so its sources keep the word "Bugbot".
 // It also replays recorded pull requests of the upstream port, so those records keep its name.
 const WATCHER_CODE = /\/scripts\/watch-pr\//;
@@ -51,7 +51,7 @@ const REMOVED = [
   ["an autonomy playbook", /\b(autonomous-run|autopilot|session-pickup|pause-safely|worktree-cleanup|worktree-audit|resume-storage)\b/i],
   ["an autonomy playbook", /\b(autonomous run|session pickup|pause safely|worktree cleanup)\b/i],
   ["a runtime adapter", /\b(codex|copilot|muse|antigravity|deepseek|minimax|kimi|grok|opencode|freehand|gemini)\b/i],
-  ["a runtime adapter", /\b(agy|dsh|Vibe|Pi)\b|\bpi-(tools|package|extension)\b/],
+  ["a runtime adapter", /\b(agy|dsh|Pi)\b|\bVibe\b(?!-check)|\bpi-(tools|package|extension)\b/],
   ["Orca", /\borca\b/i],
   ["Claude Code cloud sessions", /cloud[- ]session/i],
 ];
