@@ -7,16 +7,16 @@ import { modelRefusal } from "./model-guard.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const mandate = readFileSync(join(root, "hooks", "session-start-context.md"), "utf8");
-const marker = "[pstack OMP instructions]";
+const marker = "[senior-stack OMP instructions]";
 const adapter = `${marker}
-A pstack skill's URL is skill://pstack/<name> when OMP's skill list names pstack/<name>, and skill://<name> otherwise; read a file inside it as that URL followed by /<path>. Before following a pstack skill, read skill://poteto-mode/references/omp-tools.md, or skill://pstack/poteto-mode/references/omp-tools.md when the list names pstack/poteto-mode, for OMP tool and model mappings. Resolve every pstack:<name> skill in the following instructions by reading its URL. For example, read skill://poteto-mode for pstack:poteto-mode, or skill://pstack/poteto-mode when the list names pstack/poteto-mode. Do not read pstack skills by their absolute install path, which can sit in a folder the user restricted.`;
+A senior-stack skill's URL is skill://senior-stack/<name> when OMP's skill list names senior-stack/<name>, and skill://<name> otherwise; read a file inside it as that URL followed by /<path>. Before following a senior-stack skill, read skill://senior-mode/references/omp-tools.md, or skill://senior-stack/senior-mode/references/omp-tools.md when the list names senior-stack/senior-mode, for OMP tool and model mappings. Resolve every senior-stack:<name> skill in the following instructions by reading its URL. For example, read skill://senior-mode for senior-stack:senior-mode, or skill://senior-stack/senior-mode when the list names senior-stack/senior-mode. Do not read senior-stack skills by their absolute install path, which can sit in a folder the user restricted.`;
 
 function instructions(routed) {
   return routed ? `${adapter}\n${mandate}` : adapter;
 }
 
 function routingOff() {
-  return isSessionHookOff(readSheetText(join(homedir(), ".omp", "pstack-models.md")));
+  return isSessionHookOff(readSheetText(join(homedir(), ".omp", "senior-stack-models.md")));
 }
 
 // omp's settings registry, documented for extensions; the import fails outside omp.
@@ -37,10 +37,10 @@ async function taskModelSettings(settings) {
   }
 }
 
-export default function pstack(omp) {
+export default function seniorStack(omp) {
   omp.on("tool_call", async (event) => {
     if (event.toolName !== "task") return undefined;
-    const sheet = readSheetText(join(homedir(), ".omp", "pstack-models.md"));
+    const sheet = readSheetText(join(homedir(), ".omp", "senior-stack-models.md"));
     const reason = modelRefusal(event.input, sheet, await taskModelSettings(omp.pi?.settings));
     return reason ? { block: true, reason } : undefined;
   });
