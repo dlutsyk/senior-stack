@@ -1,0 +1,15 @@
+{
+  "name": "senior-stack",
+  "owner": {
+    "name": "Dmytro Lutsyk",
+    "url": "https://github.com/dlutsyk"
+  },
+  "description": "Engineering workflows for Claude Code and omp. A personal fork; NOTICE.md records the sources.",
+  "plugins": [
+    {
+      "name": "senior-stack",
+      "source": "./",
+      "description": "One mode skill, playbooks, principles, and design, review, and refactoring skills."
+    }
+  ]
+}

@@ -4,8 +4,11 @@
   "version": "0.1.0",
   "description": "Engineering workflows for Claude Code and omp: one mode skill, playbooks, principles, and design, review, and refactoring skills. A fork; NOTICE.md records the sources.",
   "author": {
-    "name": "Dmytro Lutsyk"
+    "name": "Dmytro Lutsyk",
+    "url": "https://github.com/dlutsyk"
   },
+  "homepage": "https://github.com/dlutsyk/senior-stack",
+  "repository": "https://github.com/dlutsyk/senior-stack",
   "license": "MIT",
   "keywords": [
     "senior-stack",
