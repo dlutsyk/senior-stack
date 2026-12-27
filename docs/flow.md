@@ -83,7 +83,6 @@ flowchart LR
 
 - `senior-mode` makes the first line of each subagent brief `Read <path>/worker.md before anything else.`. The subagent type is `senior-agent`.
 - The role model comes from `senior-stack-models.md`. In omp, the `tool_call` hook in `omp/index.mjs` blocks a `task` call with a model that the sheet does not allow (`omp/model-guard.mjs`).
-- The files in `rules/` apply to every session.
 - `/deslop` runs before a PR. `no-comments` runs before a review. A `principle-*` skill is read only when the mode cites it.
 
 Example chain for a bug:

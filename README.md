@@ -10,7 +10,6 @@ I adapted this fork to my personal needs. It is not a general distribution, and 
 - 24 `principle-*` skills that the mode cites.
 - Work skills: `architect`, `tdd`, `arena`, `swarm`, `interrogate`, `thermos`, `how`, `why`, `teach`, `recall`, and others under `skills/`.
 - Design and review skills: `code-smells`, `grasp`, `solid`, `design-patterns`, `refactoring-techniques`, `code-reviewing`, `nodejs-performance-expert`.
-- `rules/`: six rules that apply to each session.
 - A session-start hook for Claude Code and an extension for omp. Each one adds the routing instruction to the session.
 
 ## What the fork changed
@@ -19,7 +18,7 @@ I adapted this fork to my personal needs. It is not a general distribution, and 
 - It removed 5 skills: `ketchup-video`, `reframe`, `statechart`, and the two formal verification skills.
 - It removed 2 playbooks: autopilot-full, autopilot-stack.
 - It removed the guidance for Orca and for Claude Code cloud sessions.
-- It added the design and review skills, the six rules, and the `grilling` and `grill-me` skills.
+- It added the design and review skills and the `grilling` and `grill-me` skills.
 - The refactoring playbook now uses `code-smells`, `grasp`, `solid`, `design-patterns`, and `refactoring-techniques`.
 - The perf-issue playbook now uses `nodejs-performance-expert` for Node.js code.
 - A new review playbook runs `code-reviewing` and escalates to `thermos` or `interrogate` by risk.

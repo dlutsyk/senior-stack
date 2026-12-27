@@ -24,7 +24,7 @@ Fork modifications are (c) 2026 Dmytro Lutsyk under the same [MIT license](LICEN
 - Restored the playbooks `autonomous-run`, `session-pickup`, `pause-safely`, and `worktree-cleanup`, and the skills `bro`, `ketchup`, `in-your-own-words`, and `sharpen`, adapted to Claude Code and omp, with `worktree-audit.sh` rewritten to read the transcript folders of both.
 - Removed the Orca and Claude Code cloud-session guidance. Renamed the Bugbot triage reference to `review-bot-triage.md`.
 - Reduced `hooks/session-start.sh`, `models.json`, and `skills/reflect/scripts/find-transcript.mjs` to Claude Code and omp.
-- Added the skills `code-smells`, `grasp`, `solid`, `design-patterns`, `refactoring-techniques`, `code-reviewing`, `nodejs-performance-expert`, `grilling`, and `grill-me`, the `rules/` folder, a review playbook, and references to those skills in the refactoring and perf-issue playbooks.
+- Added the skills `code-smells`, `grasp`, `solid`, `design-patterns`, `refactoring-techniques`, `code-reviewing`, `nodejs-performance-expert`, `grilling`, and `grill-me`, a review playbook, and references to those skills in the refactoring and perf-issue playbooks.
 - Added `scripts/check.mjs`.
 - Set `disable-model-invocation: true` on every skill, as the Cursor original does. The mode and the session hook read skills by path.
 
