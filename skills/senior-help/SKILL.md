@@ -68,6 +68,10 @@ The default answer is `/senior-mode`, which runs most of the others when its ste
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |
 | Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |
+| Have the agent restate their goal and problem before it starts | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
+| Make a prompt deeper, not bigger, before sending it | [`/sharpen`](../sharpen/SKILL.md) |
+| Be caught up on what changed in this chat and what waits on them | [`/ketchup`](../ketchup/SKILL.md) |
+| Get the last message restated in plain words | [`/bro`](../bro/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |
 | Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
 | Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
@@ -103,6 +107,9 @@ Playbooks are step lists inside `/senior-mode`, not skills, so they have no slas
 - "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
 - "land the stack" runs Shipping.
 - "run the eval playbook" runs Eval.
+- "pause" or "stop here and write a resume note" runs Pause safely. "pick up where the last agent stopped" runs Session pickup.
+- "clean up my worktrees" runs Worktree cleanup.
+- "keep going until <condition>" runs Autonomous run.
 
 Without `/senior-mode`, a phrase such as "babysit this pr" can start senior-stack's standalone [`/babysit`](../babysit/SKILL.md) skill instead. The [Playbooks section](../senior-mode/SKILL.md#playbooks) lists every playbook and when it applies. Read [Babysit](../senior-mode/playbooks/babysit.md) or [Shipping](../senior-mode/playbooks/shipping.md) for the port's PR workflow.
 

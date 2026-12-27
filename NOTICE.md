@@ -19,9 +19,9 @@ Fork modifications are (c) 2026 Dmytro Lutsyk under the same [MIT license](LICEN
 
 - Renamed the plugin to `senior-stack`, and `poteto-mode`, `poteto-agent`, `poteto-help`, and `setup-pstack` to `senior-mode`, `senior-agent`, `senior-help`, and `setup-senior-stack`.
 - Removed the adapters for every runtime except Claude Code and omp, with their hooks and tool mappings.
-- Removed the skills `bro`, `ketchup`, `ketchup-video`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`, `create-formal-verification-skill`, and `maintain-formal-verification-skill`.
-- Removed the playbooks `autonomous-run`, `autopilot-full`, and `autopilot-stack`, with `resume.mjs`.
-- Restored the playbooks `session-pickup`, `pause-safely`, and `worktree-cleanup`, adapted to Claude Code and omp, with `worktree-audit.sh` rewritten to read the transcript folders of both.
+- Removed the skills `ketchup-video`, `reframe`, `statechart`, `create-formal-verification-skill`, and `maintain-formal-verification-skill`.
+- Removed the playbooks `autopilot-full` and `autopilot-stack`, with `resume.mjs`.
+- Restored the playbooks `autonomous-run`, `session-pickup`, `pause-safely`, and `worktree-cleanup`, and the skills `bro`, `ketchup`, `in-your-own-words`, and `sharpen`, adapted to Claude Code and omp, with `worktree-audit.sh` rewritten to read the transcript folders of both.
 - Removed the Orca and Claude Code cloud-session guidance. Renamed the Bugbot triage reference to `review-bot-triage.md`.
 - Reduced `hooks/session-start.sh`, `models.json`, and `skills/reflect/scripts/find-transcript.mjs` to Claude Code and omp.
 - Added the skills `code-smells`, `grasp`, `solid`, `design-patterns`, `refactoring-techniques`, `code-reviewing`, `nodejs-performance-expert`, `grilling`, and `grill-me`, the `rules/` folder, a review playbook, and references to those skills in the refactoring and perf-issue playbooks.

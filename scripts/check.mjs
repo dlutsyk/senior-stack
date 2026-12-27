@@ -41,15 +41,11 @@ const skillReference = (name) =>
 
 // Each entry: what was removed from the fork, and the pattern that finds a leftover reference to it.
 const REMOVED = [
-  ["the skill bro", skillReference("bro")],
-  ["the skill sharpen", skillReference("sharpen")],
   ["the skill reframe", skillReference("reframe")],
-  ["the skill ketchup or ketchup-video", /\bketchup\b/i],
-  ["the skill in-your-own-words", /\bin-your-own-words\b/],
+  ["the skill ketchup-video", /\bketchup-video\b/i],
   ["the skill statechart", /\bstatechart\b/i],
   ["the formal verification skills", /\bformal-verification\b/],
-  ["an autonomy playbook", /\b(autonomous-run|autopilot|resume-storage)\b/i],
-  ["an autonomy playbook", /\bautonomous run\b/i],
+  ["an autonomy playbook", /\b(autopilot|resume-storage)\b/i],
   ["a runtime adapter", /\b(codex|copilot|muse|antigravity|deepseek|minimax|kimi|grok|opencode|freehand|gemini)\b/i],
   ["a runtime adapter", /\b(agy|dsh|Pi)\b|\bVibe\b(?!-check)|\bpi-(tools|package|extension)\b/],
   ["Orca", /\borca\b/i],
