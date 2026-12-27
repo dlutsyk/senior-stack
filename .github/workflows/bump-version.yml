@@ -1,0 +1,37 @@
+name: Bump version
+
+# Raises the patch version in package.json and .claude-plugin/plugin.json after each push to main.
+# A pushed commit titled "chore: release ..." is a manual release and gets no bump.
+# The bot's push uses GITHUB_TOKEN, so it starts no new run. If main requires pull requests, allow the bot to bypass.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-version
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Bump the patch version
+        run: |
+          if git log -1 --format=%s | grep -q '^chore: release'; then
+            echo "Head is a release commit; no bump"
+            exit 0
+          fi
+          current=$(jq -r .version package.json)
+          next="${current%.*}.$(( ${current##*.} + 1 ))"
+          sed -i -E "0,/\"version\": \"[^\"]+\"/s//\"version\": \"$next\"/" package.json .claude-plugin/plugin.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: release $next"
+          git push origin main
