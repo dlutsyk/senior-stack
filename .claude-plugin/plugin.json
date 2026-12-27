@@ -1,7 +1,7 @@
 {
   "name": "senior-stack",
   "displayName": "senior-stack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Engineering workflows for Claude Code and omp: one mode skill, playbooks, principles, and design, review, and refactoring skills. A fork; NOTICE.md records the sources.",
   "author": {
     "name": "Dmytro Lutsyk",
