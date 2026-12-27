@@ -1,28 +1,31 @@
 # senior-stack flow
 
-How a prompt reaches a playbook and its skills. Sources: `hooks/`, `omp/index.mjs`, `skills/senior-mode/SKILL.md`, `skills/senior-mode/playbooks/`.
+## The approach
+
+At session start, the agent gets one short routing rule. The rule sends a large task to a playbook. The playbook calls only the skills that the task needs. A small task skips this flow.
+
+## Why this approach is good
+
+- A small task skips the process. The agent works directly, so a one-line edit has no overhead.
+- A large task gets a fixed list of steps. The playbook sets the steps. The agent can skip a step only with a written reason.
+- The context stays free for the task. Only the short rule loads at session start. The agent reads a skill only when it needs the skill. The agent sends bulk work to subagents and keeps only summaries in the main thread.
+- The same flow works in Claude Code and in omp.
+- The user stays in control. User instructions have priority, and the user can call a skill directly or turn routing off.
+- A project can add its own playbooks without changing the plugin.
+
+How a prompt reaches a playbook and its skills. Sources: `skills/senior-mode/SKILL.md`, `skills/senior-mode/playbooks/`.
 
 ## 1. Prompt to playbook
 
 ```mermaid
 flowchart TD
-    P[User prompt] --> H{Session start}
-    H -->|Claude Code| H1["hooks/session-start.sh<br/>prints session-start-context.md"]
-    H -->|omp| H2["omp/index.mjs before_agent_start<br/>adds adapter + mandate"]
-    H1 --> OFF{"session hook: off?"}
-    H2 --> OFF
-    OFF -->|yes| DIRECT[Work directly, no routing]
-    OFF -->|no| TRIG{"Trigger: more than 1 file,<br/>design choice, unknown bug, perf"}
-    TRIG -->|no: small task| DIRECT
-    TRIG -->|yes| SM[skill: senior-mode]
-    P -->|"explicit: /senior-stack:senior-mode"| SM
-    P -->|"explicit: tdd, architect, how, why, arena, interrogate"| LEAF[Direct skill call]
-
-    SM --> GOAL[Restate goal + todo list]
-    GOAL --> MATCH{Which playbook?}
-    MATCH --> PB["playbooks/*.md<br/>21 files"]
-    MATCH -->|"large or no fit"| FIO[skill: figure-it-out]
-    PB --> PROJ[".agents/playbooks/ project extends<br/>check-playbooks.mjs"]
+    P[User prompt] --> H["At session start, the plugin supplies the routing rule"]
+    H --> S[The agent gets the rule in its context]
+    S --> Q{Is the task large?}
+    Q -->|No| D[Agent works directly]
+    Q -->|Yes| SM[Skill: senior-mode]
+    SM --> PB[Choose a playbook: feature, bug fix, refactoring, review, and others]
+    PB --> SK[The playbook calls the skills it needs]
 ```
 
 ## 2. Playbook to skills
@@ -39,10 +42,9 @@ flowchart LR
 
     F --> arch[architect]
     F --> intg[interrogate]
-    F --> svu[sequence-verifiable-units]
+    F --> svu[principle-sequence-verifiable-units]
     F --> PR[Opening a PR]
 
-    B --> how[how]
     B --> why[why]
     B --> arch
     B --> tdd[tdd]
@@ -53,19 +55,22 @@ flowchart LR
     R --> so[solid]
     R --> dp[design-patterns]
     R --> rt[refactoring-techniques]
+    R --> arch
+    R --> svu
     R --> PR
 
     RV --> cr[code-reviewing]
-    cr -->|"risk: auth, money, migration"| th[thermos]
-    cr -->|"contested design"| intg
+    RV -->|"risk: auth, money, migration"| th[thermos]
+    RV -->|"contested design"| intg
     RV --> un[unslop]
 
     PI --> npe[nodejs-performance-expert]
     PI --> bc[benchmark-checklist]
     PI --> hc[Hillclimb]
+    PI --> arch
+    PI --> svu
 
     INV --> why
-    INV --> arch
     INV --> un
 
     arch --> arena
@@ -82,4 +87,4 @@ flowchart LR
 - `/deslop` runs before a PR. `no-comments` runs before a review. A `principle-*` skill is read only when the mode cites it.
 
 Example chain for a bug:
-`prompt -> session hook -> senior-mode -> Bug fix -> how/why -> architect (if the fix crosses a function boundary) -> senior-agent (fix) -> tdd -> Opening a PR -> /deslop`.
+`prompt -> session hook -> senior-mode -> Bug fix -> why -> architect (if the fix crosses a function boundary) -> senior-agent (fix) -> tdd -> Opening a PR -> /deslop`.
