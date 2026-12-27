@@ -6,7 +6,7 @@ I adapted this fork to my personal needs. It is not a general distribution, and 
 
 ## What it contains
 
-- `senior-mode`: the mode skill. It matches a task to one of 17 playbooks and runs the other skills as the steps need them.
+- `senior-mode`: the mode skill. It matches a task to one of 20 playbooks and runs the other skills as the steps need them.
 - 24 `principle-*` skills that the mode cites.
 - Work skills: `architect`, `tdd`, `arena`, `swarm`, `interrogate`, `thermos`, `how`, `why`, `teach`, `recall`, and others under `skills/`.
 - Design and review skills: `code-smells`, `grasp`, `solid`, `design-patterns`, `refactoring-techniques`, `code-reviewing`, `nodejs-performance-expert`.
@@ -17,7 +17,7 @@ I adapted this fork to my personal needs. It is not a general distribution, and 
 
 - It supports Claude Code and omp only. The adapters for the other 11 runtimes are gone.
 - It removed 9 skills: `bro`, `ketchup`, `ketchup-video`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`, and the two formal verification skills.
-- It removed 6 playbooks: autonomous run, autopilot-full, autopilot-stack, session pickup, pause safely, worktree cleanup.
+- It removed 3 playbooks: autonomous run, autopilot-full, autopilot-stack.
 - It removed the guidance for Orca and for Claude Code cloud sessions.
 - It added the design and review skills, the six rules, and the `grilling` and `grill-me` skills.
 - The refactoring playbook now uses `code-smells`, `grasp`, `solid`, `design-patterns`, and `refactoring-techniques`.

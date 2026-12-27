@@ -10,7 +10,6 @@ senior-stack is a fork of MIT-licensed work, adapted to the personal needs of it
 | The mode skill, its playbooks and scripts, the principle skills, the other pstack-derived skills, and the `comment-sicko` agent | [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) | (c) 2026 Lauren Tan | [LICENSE](LICENSE) |
 | `deslop`, `make-pr-easy-to-review`, `fix-ci`, `fix-merge-conflicts`, `get-pr-comments`, `what-did-i-get-done` | [cursor/plugins/cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) | (c) 2026 Cursor | [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit) |
 | `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, and the two `thermo-nuclear-*-subagent` agents | [cursor/plugins/thermos](https://github.com/cursor/plugins/tree/main/thermos) | (c) 2026 Cursor | [LICENSE-thermos](LICENSE-thermos) |
-| `code-smells`, `grasp`, `solid`, `design-patterns`, `refactoring-techniques`, `code-reviewing`, `nodejs-performance-expert`, `grilling`, `grill-me`, and `rules/` | [dlutsyk/skills](https://github.com/dlutsyk/skills), commit 4897ee6 | Its `plugin.json` names the author dlutsyk | MIT, as its `plugin.json` states |
 
 The port keeps a record for each file that it took from the Cursor repositories: [NOTICE.md at v1.0.2](https://github.com/michael-denyer/pstack-claude/blob/v1.0.2/NOTICE.md).
 
@@ -21,10 +20,11 @@ Fork modifications are (c) 2026 Dmytro Lutsyk under the same [MIT license](LICEN
 - Renamed the plugin to `senior-stack`, and `poteto-mode`, `poteto-agent`, `poteto-help`, and `setup-pstack` to `senior-mode`, `senior-agent`, `senior-help`, and `setup-senior-stack`.
 - Removed the adapters for every runtime except Claude Code and omp, with their hooks and tool mappings.
 - Removed the skills `bro`, `ketchup`, `ketchup-video`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`, `create-formal-verification-skill`, and `maintain-formal-verification-skill`.
-- Removed the playbooks `autonomous-run`, `autopilot-full`, `autopilot-stack`, `session-pickup`, `pause-safely`, and `worktree-cleanup`, with `resume.mjs` and `worktree-audit.mjs`.
+- Removed the playbooks `autonomous-run`, `autopilot-full`, and `autopilot-stack`, with `resume.mjs`.
+- Restored the playbooks `session-pickup`, `pause-safely`, and `worktree-cleanup`, adapted to Claude Code and omp, with `worktree-audit.sh` rewritten to read the transcript folders of both.
 - Removed the Orca and Claude Code cloud-session guidance. Renamed the Bugbot triage reference to `review-bot-triage.md`.
 - Reduced `hooks/session-start.sh`, `models.json`, and `skills/reflect/scripts/find-transcript.mjs` to Claude Code and omp.
-- Added the skills and rules from dlutsyk/skills, a review playbook, and references to those skills in the refactoring and perf-issue playbooks.
+- Added the skills `code-smells`, `grasp`, `solid`, `design-patterns`, `refactoring-techniques`, `code-reviewing`, `nodejs-performance-expert`, `grilling`, and `grill-me`, the `rules/` folder, a review playbook, and references to those skills in the refactoring and perf-issue playbooks.
 - Added `scripts/check.mjs`.
 - Set `disable-model-invocation: true` on every skill, as the Cursor original does. The mode and the session hook read skills by path.
 
