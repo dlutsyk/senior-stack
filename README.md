@@ -37,6 +37,13 @@ Claude Code:
 /plugin install senior-stack@senior-stack
 ```
 
+Or from the shell:
+
+```
+claude plugin marketplace add dlutsyk/senior-stack
+claude plugin install senior-stack@senior-stack
+```
+
 omp:
 
 ```
