@@ -1,7 +1,7 @@
 name: Bump version
 
 # Raises the patch version in package.json and .claude-plugin/plugin.json after each push to main.
-# A pushed commit titled "chore: release ..." is a manual release and gets no bump.
+# A pushed commit titled "chore: release ..." is a manual release and gets no bump (so does "chore: bump version ...").
 # The bot's push uses GITHUB_TOKEN, so it starts no new run. If main requires pull requests, allow the bot to bypass.
 
 on:
@@ -24,7 +24,7 @@ jobs:
 
       - name: Bump the patch version
         run: |
-          if git log -1 --format=%s | grep -q '^chore: release'; then
+          if git log -1 --format=%s | grep -Eq '^chore: (release|bump version)'; then
             echo "Head is a release commit; no bump"
             exit 0
           fi
